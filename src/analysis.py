@@ -41,7 +41,12 @@ def compare_groups(data, genre_1, genre_2, val_column):
             total_1 += value
         if row["Жанр"] == genre_2:
             total_2 += value
-    return f'{genre_1}: {total_1}, {genre_2}: {total_2}'
+    if total_1 > total_2:
+        return total_1 - total_2
+    elif total_1 < total_2:
+        return total_2 - total_1
+    else:
+        return 0
 
 # самый высокий рейтинг
 def high_rating_percent(data):
@@ -55,8 +60,26 @@ def high_rating_percent(data):
 def main():
     data = load_data('data/music_streaming.csv')
 
-    rows_count = rows_count(data)
+    rows_counts = rows_count(data)
     average_income = average(data, "Доход (руб.)")
     top_category = find_top_category(data, "Артист", "Средний рейтинг")
     month = group_month(data, "Месяц", "Прослушивания")
-    
+    compare_genres = compare_groups(data, "Поп", "Электроника", "Прослушивания")
+    high_rating = high_rating_percent(data)
+
+    report_lines = [
+        f'1. Сколько всего прочитано строк: {rows_counts}'
+        f'2. Средний доход: {average_income}'
+        f'3. Артист с самым высоким рейтингом: {top_category}'
+        f'4. Самый прослушиваемый месяц: {month}'
+        f'5. Разница прослушиваний жанров Поп и Электроника: {compare_genres}'
+        f'6. Артисты, имеющие рейтинг выше 4.0(в процентах): {high_rating} %'
+    ]
+
+    report_text = '\n'.join(report_lines)
+
+    with open('results/answers.txt', mode="w", encoding='utf-8') as out_file:
+        out_file.write(report_text)
+
+if __name__ == "__main__":
+    main()
