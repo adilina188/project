@@ -1,0 +1,62 @@
+from load_data import csv_to_records, read_csv
+
+# сумма строк
+def count_rows(data: list[dict]) -> int:
+    return len(data)
+
+# среднее по столбцу и строке
+def average(data: list[dict], column: str):
+    count, total = 0, 0
+    for row in data:
+        total += float(row[column])
+        count += 1
+    return round(total / count, 1)
+
+# топовая категория
+def find_top_category(data: list[dict], cat_column: str, val_column: str):
+    totals = {}
+    for row in data:
+        value = row[val_column]
+        category = row[cat_column]
+        totals[category] = totals.get(category, 0) + float(value)
+    top_category = max(totals, key=totals.get)
+    return top_category
+
+# общие значения по месяцам
+def group_month(data, month_column, val_column):
+    result = {}
+    for row in data:
+        value = row[val_column]
+        month = row[month_column]
+        result[month] = result.get(month, 0) + float(value)
+        return result
+
+# сравнение групп(жанров и тд)
+def compare_groups(data, genre_1, genre_2, val_column):
+    total_1 = 0
+    total_2 = 0
+    for row in data:
+        value = row[val_column]
+        if row["Жанр"] == genre_1:
+            total_1 += value
+        if row["Жанр"] == genre_2:
+            total_2 += value
+    return f'{genre_1}: {total_1}, {genre_2}: {total_2}'
+
+# самый высокий рейтинг
+def high_rating_percent(data):
+    good_rows = 0
+    for row in data:
+        rating = rows["Средний рейтинг"]
+        if rating >= 4.0:
+            good_rows += 1
+    return round((good_rows / len(data)) * 100, 1)
+
+def main():
+    data = load_data('data/music_streaming.csv')
+
+    rows_count = rows_count(data)
+    average_income = average(data, "Доход (руб.)")
+    top_category = find_top_category(data, "Артист", "Средний рейтинг")
+    month = group_month(data, "Месяц", "Прослушивания")
+    
