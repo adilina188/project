@@ -17,30 +17,26 @@ def csv_to_records(text : str) -> list[dict]:
         return []
  
     lines = text.strip().split('\n')
-    names = lines[0].split(',') + ['years']
+    names = lines[0].split(';')
     records = []
  
     for i in range(len(names)):
         names[i] = names[i].strip()
  
     for line in lines[1:]:
-        values = line.split(',')
+        values = line.split(';')
         record = {}
  
         for i in range(len(names)):
-            if i == 0: # id фильма
-                record[names[0]] = values[0].strip()
-            if i == 1: # название
-                record[names[i]] = (values[i].rsplit(' ', 1))[0].strip()
-            if i == 2: # жанр
-                record[names[i]] = (values[i].strip().split('|'))[0]
-            if i == 3: # год
-                year = (values[1].rsplit(' ', 1))[1].rstrip(')').lstrip('(')
-                record[names[i]] = year
- 
+            record[names[i]] = values[i].strip()
+            if i == 3:
+                record[names[i]] = float(values[i].strip())
+            if 4 <= i <= 5:
+                record[names[i]] = float(values[i].replace(',', '.'))
+
         records.append(record)
  
     return records
 
-# text = '93,Vampire in Brooklyn (1995),Comedy|Horror|Romance\n94,Beautiful Girls (1996),Comedy|Drama|Romance'
-# print(csv_to_records(text))
+text = 'Артист;Жанр;Месяц;Прослушивания;Доход (руб.);Средний рейтинг\nГром;Рок;Январь;533775;77266,30;3,4\nГром;Рок;Февраль;573907;77965,93;3,9'
+print(csv_to_records(text))
