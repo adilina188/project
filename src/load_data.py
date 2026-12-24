@@ -1,6 +1,6 @@
 def read_csv(filepath: str, limit: int) -> str:
     lines = []
-    with open (filepath, mode='r', encoding='utf-8') as file:
+    with open (filepath, mode='r', encoding='utf-8-sig') as file:
         for _ in range(limit + 1):
             line = file.readline()
             if not line:
@@ -37,6 +37,3 @@ def csv_to_records(text : str) -> list[dict]:
         records.append(record)
  
     return records
-
-text = 'Артист;Жанр;Месяц;Прослушивания;Доход (руб.);Средний рейтинг\nГром;Рок;Январь;533775;77266,30;3,4\nГром;Рок;Февраль;573907;77965,93;3,9'
-print(csv_to_records(text))
